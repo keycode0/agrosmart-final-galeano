@@ -275,29 +275,54 @@ curl "http://localhost:8165/api/agrosmart/publicidad?producto=Banano%20organico%
 
 **7.1** Pega la salida real de tus pruebas (`./mvnw test` o `./gradlew test`).
 
-```
-
+```text
+[INFO] Running ec.edu.espe.agrosmart.AgrosmartApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.485 s -- in ec.edu.espe.agrosmart.AgrosmartApplicationTests
+[INFO] Running ec.edu.espe.agrosmart.domain.ProductoFiltersTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in ec.edu.espe.agrosmart.domain.ProductoFiltersTest
+[INFO] Running ec.edu.espe.agrosmart.domain.ProductoTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in ec.edu.espe.agrosmart.domain.ProductoTest
+[INFO] Running ec.edu.espe.agrosmart.service.ProductoServiceTest
+Procesando -> id: null, nombre: BANANO A
+Procesando -> id: null, nombre: BANANO B
+Procesando -> id: null, nombre: BANANO C
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.250 s -- in ec.edu.espe.agrosmart.service.ProductoServiceTest
+[INFO] Running ec.edu.espe.agrosmart.service.PublicidadServiceIntegrationTest
+==================================================
+SLOGAN GENERADO POR LA IA: "Ofrece lo mejor: Banano Cavendish Premium, frescura y calidad que tus clientes adorarán. ¡Impulsa tus ventas!"
+==================================================
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.370 s -- in ec.edu.espe.agrosmart.service.PublicidadServiceIntegrationTest
+[INFO] Running ec.edu.espe.agrosmart.service.PublicidadServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in ec.edu.espe.agrosmart.service.PublicidadServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
 ```
 
 **7.2** ¿Cuántos productos espera tu `expectNextCount(...)` y por qué ese número
 concreto? Relaciónalo con tu semilla.
 
->
+> Espera exactamente **3** productos comercializables. Esto se debe a que la semilla de prueba (`datosDePrueba()`) tiene un total de **5** productos en lista, y al pasar por el filtro `ProductoFilters.IS_VALID` se descartan el cuarto producto (precio es cero `BigDecimal.ZERO`) y el quinto producto (no tiene correos de notificación `""`). Únicamente 3 productos superan el filtro y llegan al suscriptor.
 
 **7.3** ¿Por qué mockeaste `ProductoRepository` en lugar de dejar que la prueba consulte
 PostgreSQL?
 
->
+> Porque esta es una **prueba unitaria** (Unit Test) orientada a validar la lógica de negocio y operadores reactivos del servicio de forma aislada. Mockear el repositorio con Mockito elimina la dependencia de red, bases de datos o contenedores Docker en este nivel, haciendo que el test corra de forma extremadamente rápida (en milisegundos), predecible e independiente del entorno físico o del estado de los datos reales.
 
 **7.4** ¿Qué demuestra `assertNotSame` que `assertEquals` **no** demuestra en tu prueba
 de copia defensiva?
 
->
+> `assertEquals` verifica la igualdad de contenido (que ambas listas tengan los mismos elementos en el mismo orden). `assertNotSame` verifica la **identidad referencial**, demostrando que los dos objetos residen en diferentes posiciones de memoria física. Esto es crítico para probar que se realizó una copia defensiva real (una nueva instancia de lista) y que la mutación de la lista original externa no alterará de ninguna forma los datos encapsulados dentro del `Producto` inmutable.
 
 **7.5** ¿Por qué una prueba de un `Flux` que no llama a `verifyComplete()` (o a
 `verify()`) no está probando nada?
 
->
+> Porque en programación reactiva rige el principio de evaluación perezosa (lazy): *"nada ocurre hasta que te suscribes"*. `StepVerifier` actúa como suscriptor del flujo, pero la suscripción real no se gatilla ni se procesa hasta que se invoca uno de sus métodos terminales como `.verifyComplete()` o `.verify()`. Si se omitiera ese paso, la prueba finalizaría con éxito sin haber ejecutado jamás el flujo reactivo ni sus aserciones asociadas (falso positivo).
 
 ---
 
