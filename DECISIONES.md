@@ -238,18 +238,36 @@ Respuesta de fallback producida por onErrorResume ante un fallo o rate limit (po
 
 **6.1** Pega la salida real de tus cuatro `curl`.
 
-```
+```bash
+# 1. Obtener todos los productos comercializables (con nombres en mayúsculas y filtrados)
+curl http://localhost:8165/api/productos
+[{"id":1,"nombre":"BANANO ORGANICO CAVENDISH","categoria":"Banano","precioUsd":8.50,"correosNotificacion":["ventas@agrosmart.ec","exportacion@agrosmart.ec"]},{"id":2,"nombre":"BANANO ORGANICO BABY","categoria":"Banano","precioUsd":6.75,"correosNotificacion":["pedidos@agrosmart.ec"]},{"id":3,"nombre":"BANANO ORGANICO PREMIUM EXPORTACION","categoria":"Banano","precioUsd":9.20,"correosNotificacion":["comercial@agrosmart.ec","logistica@agrosmart.ec"]}]
 
+# 2. Buscar producto existente por ID
+curl http://localhost:8165/api/productos/1
+{"id":1,"nombre":"Banano organico Cavendish","categoria":"Banano","precioUsd":8.50,"correosNotificacion":["ventas@agrosmart.ec","exportacion@agrosmart.ec"]}
+
+# 3. Buscar producto inexistente por ID (con cabecera HTTP 404)
+curl -i http://localhost:8165/api/productos/9999
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+Content-Length: 127
+
+{"timestamp":"2026-07-31T05:02:48.670Z","path":"/api/productos/9999","status":404,"error":"Not Found","requestId":"93f181ba-3"}
+
+# 4. Generar publicidad dirigida con IA
+curl "http://localhost:8165/api/agrosmart/publicidad?producto=Banano%20organico%20Cavendish&audiencia=supermercados%20mayoristas"
+"¡Aumenta tus ventas! Ofrecemos Banano orgánico Cavendish, fresco, sabroso y 100% natural."
 ```
 
 **6.2** ¿Cómo lograste que el id inexistente responda **404** y no 500?
 
->
+> Lo logré implementando el operador `.switchIfEmpty(Mono.error(new ProductoNoEncontradoException(id)))` en el flujo del método `buscarPorId(Long id)` dentro de `ProductoService`. La excepción custom `ProductoNoEncontradoException` está anotada con `@ResponseStatus(HttpStatus.NOT_FOUND)`. Cuando la base de datos retorna un `Optional.empty()`, el flujo reactivo emite esta señal de error, la cual es interceptada por el manejador global de WebFlux y mapeada directamente al código de estado HTTP `404 Not Found` en lugar del clásico 500.
 
 **6.3** ¿Qué pasaría si tu controlador devolviera `List<Producto>` en lugar de
 `Flux<Producto>`? ¿Seguiría compilando? ¿Seguiría siendo no bloqueante?
 
->
+> Si cambiáramos las firmas y llamadas, el controlador **sí podría compilar** si se adaptaran los tipos de retorno correspondientes. Sin embargo, **dejaría de ser no bloqueante**. Para poder devolver una `List<Producto>` de forma síncrona en Java, estaríamos obligados a realizar una operación terminal bloqueante (como `.block()` o `.collectList().block()`) sobre el flujo reactivo para esperar a que todos los elementos se resuelvan en memoria antes de retornar la respuesta HTTP. Este bloqueo del hilo de ejecución del Event Loop anularía por completo la arquitectura reactiva no bloqueante de WebFlux, reduciendo la eficiencia y escalabilidad concurrentes a niveles de un framework tradicional.
 
 ---
 
