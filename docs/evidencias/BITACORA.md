@@ -38,3 +38,11 @@ Se insertaron exactamente 5 registros en la base de datos (3 productos válidos 
 
 ### 1. Verificación de Compilación
 Las nuevas clases `Producto` (modelo de dominio inmutable), `ProductoFilters` (lógica funcional mediante lambdas) y `ProductoMapper` (mapeo de JPA a dominio) compilan exitosamente junto con el resto del proyecto sin errores.
+
+---
+
+## Fase 4 — Servicio reactivo y aislamiento del bloqueo
+
+### 1. Verificación de Compilación
+Las nuevas clases `ProductoNoEncontradoException` (excepción de dominio reactiva) y `ProductoService` (capa de servicios con operadores reactivos e hilos aislados en `boundedElastic`) compilan exitosamente. Las firmas públicas devuelven `Flux` / `Mono` y no usan llamadas bloqueantes como `.block()`.
+

@@ -127,29 +127,52 @@ public static final Function<Producto, Producto> A_MAYUSCULAS = p ->
 **4.1** Pega tu método `obtenerProductosComercializables()` completo.
 
 ```java
-
+    public Flux<Producto> obtenerProductosComercializables() {
+        // Mono.fromCallable: Defer the blocking JDBC call to execute lazily only upon subscription
+        return Mono.fromCallable(repository::findAll)
+                // subscribeOn: Direct the execution to the bounded elastic scheduler, preventing Netty's Event Loop starvation
+                .subscribeOn(Schedulers.boundedElastic())
+                // flatMapMany: Convert the Mono-wrapped List into a Flux sequence of individual products
+                .flatMapMany(Flux::fromIterable)
+                // map: Map the database JPA entity to the domain model
+                .map(ProductoMapper::toDominio)
+                // map: Apply name upper-casing logic to the product domain model (immutable copy)
+                .map(ProductoFilters.A_MAYUSCULAS)
+                // filter: Discard non-comercializable products (price <= 0 or empty emails)
+                .filter(ProductoFilters.IS_VALID)
+                // doOnNext: Side-effect tracing without modifying the stream elements
+                .doOnNext(ProductoFilters.LOG_PRODUCTO)
+                // defaultIfEmpty: Fallback to a default generic product if the filtered stream is empty
+                .defaultIfEmpty(PRODUCTO_GENERICO);
+    }
 ```
 
 **4.2** ¿Qué pasa **exactamente** si eliminas
 `.subscribeOn(Schedulers.boundedElastic())` de ese método? Si lo probaste, indica qué
 hilo aparecía en el log antes y después.
 
->
+> Si se elimina `.subscribeOn(Schedulers.boundedElastic())`, la llamada bloqueante JDBC (`repository.findAll()`) se ejecutará sobre el hilo que realiza la suscripción al flujo reactivo (que por defecto en Spring WebFlux es el hilo del Event Loop de Netty, con nombres como `reactor-http-nio-X`). Como JDBC es bloqueante y síncrono, bloqueará permanentemente ese hilo durante el tiempo de respuesta de la base de datos. Puesto que Netty utiliza un número de hilos extremadamente acotado, bloquearlos degrada severamente la concurrencia global del servidor.
+> Al mantener `.subscribeOn(Schedulers.boundedElastic())`, la llamada bloqueante de Hibernate corre en un hilo secundario del pool elástico (como `boundedElastic-1`), permitiendo que el event loop de Netty (`reactor-http-nio-X`) permanezca libre y reactivo para recibir más solicitudes.
 
 **4.3** ¿Por qué `Mono.fromCallable(...)` y no `Mono.just(repository.findAll())`?
 (pista: cuándo se ejecuta cada uno)
 
->
+> `Mono.just(...)` evalúa de forma ansiosa (eager) su argumento en el momento del ensamblado de la cadena reactiva (tiempo de declaración del método). Esto significa que `repository.findAll()` se ejecutaría inmediatamente en el hilo principal llamador, bloqueándolo.
+> Por otro lado, `Mono.fromCallable(...)` evalúa su argumento de forma perezosa (lazy) únicamente en el momento en que se produce una suscripción real (tiempo de ejecución), lo cual permite que la ejecución sea efectivamente derivada al scheduler secundario asignado por `.subscribeOn(Schedulers.boundedElastic())`.
 
 **4.4** En **tu** código, ¿dónde usaste `defaultIfEmpty` y dónde `switchIfEmpty`, y por
 qué no son intercambiables en esos dos lugares?
 
->
+> Usé `defaultIfEmpty(PRODUCTO_GENERICO)` en el método `obtenerProductosComercializables()` y `switchIfEmpty(Mono.error(new ProductoNoEncontradoException(id)))` en el método `buscarPorId(Long id)`.
+> **No son intercambiables porque:**
+> - `defaultIfEmpty(T value)` espera recibir un **valor estático** del mismo tipo que emite el flujo (`Producto`). Sirve para devolver un objeto de dominio por defecto si la secuencia llega vacía a ese punto.
+> - `switchIfEmpty(Publisher<T> alternate)` espera recibir un **Publisher reactivo alternativo** (`Mono` o `Flux`). Se utiliza para redirigir a otra secuencia o emitir un error reactivo mediante `Mono.error()`.
+> - Si intentáramos intercambiarlos: en `buscarPorId` no podríamos propagar la señal de error 404 (ya que requiere un `Mono.error()` que no es una instancia de `Producto`), y en `obtenerProductosComercializables` tendríamos que envolver innecesariamente el objeto en un `Mono.just(PRODUCTO_GENERICO)` sumando sobrecarga visual y técnica innecesaria.
 
 **4.5** ¿Por qué `doOnNext` no sirve para transformar el elemento, si aparentemente
 "recibe" el producto?
 
->
+> `doOnNext` está diseñado exclusivamente para ejecutar **efectos secundarios** (side-effects) que no alteran el flujo de datos (como escribir en logs o reportar métricas). La firma de su parámetro es un `Consumer<T>` que no retorna ningún valor (`void`). Por lo tanto, cualquier intento de mutación o de retorno de un elemento modificado dentro de la expresión lambda de `doOnNext` es completamente ignorado por la cadena de operadores reactivos posterior (downstream). Para realizar transformaciones, se debe usar obligatoriamente el operador `map(...)` (el cual recibe una `Function<T, R>` y sí propaga el nuevo objeto retornado).
 
 ---
 
