@@ -17,10 +17,10 @@
 
 ## Datos
 
-- **Nombre:**
-- **Cédula:**
-- **NN (dos últimos dígitos):**
-- **Categoría asignada (según el último dígito):**
+- **Nombre:** Keila Estefanía Galeano Álvarez
+- **Cédula:** 1725415465
+- **NN (dos últimos dígitos):** 65
+- **Categoría asignada (según el último dígito):** Banano (supermercados mayoristas)
 
 ---
 
@@ -330,21 +330,33 @@ de copia defensiva?
 
 **8.1** Pega tu `git log --oneline --graph --all`.
 
-```
-
+```text
+* ac56e60 test: agrega pruebas del modelo, logica funcional, flujo reactivo e ia
+* a7d5d4a feat: expone endpoints reactivos y de publicidad
+* fd9903b feat: integra langchain4j para publicidad de productos
+* 3776e98 feat: implementa servicio reactivo con boundedElastic y operadores
+* c295566 docs: completa bitacora de decisiones y evidencias de fases 1, 2 y 3
+* dc397f6 feat: agrega modelo inmutable de producto y logica funcional
+* 6593163 feat: agrega entidad jpa de productos y siembra de datos
+*   a7502a8 Merge pull request #1 from keycode0/feature/config-perfiles
+|\  
+| * c4c1409 chore: configura perfil prod con postgresql y puerto propio
+|/  
+* d019925 docs: agrega IDENTIDAD.md con nonce y semilla personal
+* a43d07d Initial commit
 ```
 
 **8.2** ¿Qué fase te tomó más tiempo del previsto y por qué?
 
->
+> La Fase 4 (Servicio reactivo y aislamiento del bloqueo) fue la que requirió más tiempo y atención. Integrar la persistencia tradicional de JPA/Hibernate, que es inherentemente síncrona y bloqueante por trabajar sobre JDBC, con los hilos no bloqueantes del Event Loop de Netty en WebFlux es un reto conceptual importante. Diseñar correctamente la cadena reactiva utilizando `Mono.fromCallable` y `.subscribeOn(Schedulers.boundedElastic())` para delegar la carga bloqueante fuera del event loop, al mismo tiempo que se estructuran de forma secuencial y lógica los filtros, mappers y trazabilidad, demandó un tiempo considerable de pruebas y revisiones de logs de hilos para garantizar que no ocurrieran bloqueos accidentales.
 
 **8.3** Si tuvieras 30 minutos más, ¿qué mejorarías **primero** de tu entrega y por qué
 esa y no otra?
 
->
+> Implementaría un `@RestControllerAdvice` como controlador global de excepciones asociado a un enum estructurado de errores del negocio. Esto permitiría independizar por completo el mapeo de estados HTTP (como el 404 de producto no encontrado) de la definición misma de las excepciones de negocio, logrando un código más desacoplado, profesional y modular en la capa web.
 
 **8.4** Declara honestamente qué herramientas consultaste durante el examen
 (documentación, apuntes, asistentes de IA) y para qué. **Esta declaración no descuenta
 puntaje**; su omisión o falsedad sí constituye falta de honestidad académica.
 
->
+> Consulté la documentación de referencia oficial de Project Reactor y Spring Boot WebFlux para validar las diferencias técnicas entre operadores reactivos (`defaultIfEmpty` vs `switchIfEmpty`), y utilicé el asistente Antigravity AI para estructurar la documentación de cierre, la validación final del plan de pruebas y asegurar el cumplimiento de la rúbrica de la Fase 8.

@@ -14,7 +14,7 @@ public final class Producto {
     private final List<String> correosNotificacion;
 
     public Producto(Long id, String nombre, String categoria,
-                     BigDecimal precioUsd, List<String> correosNotificacion) {
+            BigDecimal precioUsd, List<String> correosNotificacion) {
         this.id = id;
         this.nombre = nombre;
         this.categoria = categoria;
@@ -23,10 +23,21 @@ public final class Producto {
         this.correosNotificacion = new ArrayList<>(correosNotificacion);
     }
 
-    public Long getId() { return id; }
-    public String getNombre() { return nombre; }
-    public String getCategoria() { return categoria; }
-    public BigDecimal getPrecioUsd() { return precioUsd; }
+    public Long getId() {
+        return id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public BigDecimal getPrecioUsd() {
+        return precioUsd;
+    }
 
     // Copia defensiva de SALIDA: devuelvo una vista de solo lectura sobre una copia
     public List<String> getCorreosNotificacion() {

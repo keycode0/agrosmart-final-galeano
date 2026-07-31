@@ -1,0 +1,13 @@
+* ac56e60 test: agrega pruebas del modelo, logica funcional, flujo reactivo e ia
+* a7d5d4a feat: expone endpoints reactivos y de publicidad
+* fd9903b feat: integra langchain4j para publicidad de productos
+* 3776e98 feat: implementa servicio reactivo con boundedElastic y operadores
+* c295566 docs: completa bitacora de decisiones y evidencias de fases 1, 2 y 3
+* dc397f6 feat: agrega modelo inmutable de producto y logica funcional
+* 6593163 feat: agrega entidad jpa de productos y siembra de datos
+*   a7502a8 Merge pull request #1 from keycode0/feature/config-perfiles
+|\  
+| * c4c1409 chore: configura perfil prod con postgresql y puerto propio
+|/  
+* d019925 docs: agrega IDENTIDAD.md con nonce y semilla personal
+* a43d07d Initial commit
