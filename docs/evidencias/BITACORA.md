@@ -60,3 +60,19 @@ Las nuevas clases `AgroSmartAIService` y `PublicidadService` compilan de manera 
   [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.512 s -- in ec.edu.espe.agrosmart.service.PublicidadServiceIntegrationTest
   [INFO] BUILD SUCCESS
   ```
+
+---
+
+## Fase 6 — API reactiva con WebFlux
+
+### 1. Salidas de las peticiones HTTP (curl)
+Se expusieron los endpoints reactivos de productos y el endpoint de publicidad de IA, sirviendo peticiones exitosamente en el puerto `8165`.
+
+- Consulta de todos los productos comercializables: [fase6_productos.txt](file:///c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/fase6_productos.txt)
+- Consulta de producto específico por ID (id=1): [fase6_producto_id.txt](file:///c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/fase6_producto_id.txt)
+- Consulta de producto inexistente (id=9999) devolviendo 404: [fase6_producto_404.txt](file:///c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/fase6_producto_404.txt)
+- Generación de publicidad para Banano Cavendish por IA: [fase6_publicidad.txt](file:///c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/fase6_publicidad.txt)
+
+- Capturas de pantalla de las pruebas con `curl` ejecutadas localmente:
+  ![Pruebas Curl](/c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/PruebasCurl.png)
+  ![Captura de pantalla adicional](/c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/Sleekshot%202026-07-31%2000-12-13.png)
