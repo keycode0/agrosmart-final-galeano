@@ -76,3 +76,36 @@ Se expusieron los endpoints reactivos de productos y el endpoint de publicidad d
 - Capturas de pantalla de las pruebas con `curl` ejecutadas localmente:
   ![Pruebas Curl](/c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/PruebasCurl.png)
   ![Captura de pantalla adicional](/c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/Sleekshot%202026-07-31%2000-12-13.png)
+
+---
+
+## Fase 7 — Pruebas unitarias
+
+### 1. Resultados de la ejecución de pruebas (mvn test)
+Se implementaron y ejecutaron de manera exitosa un total de 13 pruebas que abarcan el modelo de dominio, lógica de filtros funcionales, servicio reactivo e integración de IA.
+
+- Resultados del reporte de pruebas en consola:
+  ```text
+  [INFO] Running ec.edu.espe.agrosmart.AgrosmartApplicationTests
+  [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] Running ec.edu.espe.agrosmart.domain.ProductoFiltersTest
+  [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] Running ec.edu.espe.agrosmart.domain.ProductoTest
+  [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] Running ec.edu.espe.agrosmart.service.ProductoServiceTest
+  [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] Running ec.edu.espe.agrosmart.service.PublicidadServiceIntegrationTest
+  [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] Running ec.edu.espe.agrosmart.service.PublicidadServiceTest
+  [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] 
+  [INFO] Results:
+  [INFO] 
+  [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] ------------------------------------------------------------------------
+  [INFO] BUILD SUCCESS
+  ```
+
+- Capturas de pantalla del reporte de pruebas exitosas (Build Success):
+  ![Resultados de Pruebas Unitarias](/c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/Test.png)
+  ![Captura de pantalla de pruebas adicional](/c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/Sleekshot%202026-07-31%2000-40-36.png)
