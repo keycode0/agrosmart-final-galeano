@@ -109,3 +109,12 @@ Se implementaron y ejecutaron de manera exitosa un total de 13 pruebas que abarc
 - Capturas de pantalla del reporte de pruebas exitosas (Build Success):
   ![Resultados de Pruebas Unitarias](/c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/Test.png)
   ![Captura de pantalla de pruebas adicional](/c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/Sleekshot%202026-07-31%2000-40-36.png)
+
+---
+
+## Fase 8 — Integración, documentación y defensa
+
+### 1. Historial de commits (Git Log)
+El historial completo de ramas y commits se encuentra estructurado de forma secuencial y lineal.
+
+- Detalle del historial: [git_log.txt](file:///c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/git_log.txt)

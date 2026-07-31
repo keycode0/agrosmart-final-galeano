@@ -19,11 +19,11 @@ se busca en una tabla.
 
 | # | Parámetro | Cómo se obtiene | Mi valor |
 |:---:|-----------|-----------------|----------|
-| — | `NN` | los 2 últimos dígitos de mi cédula | |
-| 1 | Nombre de la tabla | `tbl_productos_base_` + `NN` | |
-| 2 | Puerto | `81` + `NN` | |
-| 3 | Categoría | según el **último dígito** (tabla de abajo) | |
-| — | Audiencia para el prompt de IA | según la categoría | |
+| — | `NN` | los 2 últimos dígitos de mi cédula | 65 |
+| 1 | Nombre de la tabla | `tbl_productos_base_` + `NN` | tbl_productos_base_65 |
+| 2 | Puerto | `81` + `NN` | 8165 |
+| 3 | Categoría | según el **último dígito** (tabla de abajo) | Banano |
+| — | Audiencia para el prompt de IA | según la categoría | supermercados mayoristas |
 
 **Tabla de categorías:**
 
@@ -50,10 +50,10 @@ se busca en una tabla.
 > incógnito antes de cerrar la entrega — si no abre sin tu sesión iniciada, equivale a no
 > haberlo entregado y C8 se califica en nivel 1.
 
-- **Enlace al video (5 min, cámara + pantalla):**
-- **Plataforma:**                  <!-- Drive institucional / OneDrive / YouTube no listado -->
-- **Acceso verificado en incógnito:**   ☐ Sí
-- **Duración real:**
+- **Enlace al video (5 min, cámara + pantalla):** https://youtu.be/1w4LAWeum94
+- **Plataforma:**   YouTube
+- **Acceso verificado en incógnito:**   ☑ Sí
+- **Duración real:** 4:58
 
 ---
 
@@ -63,4 +63,4 @@ Declaro que este repositorio es de mi autoría individual, que sustentaré oralm
 decisión de diseño que contiene, y que el historial de commits refleja fielmente el
 proceso de desarrollo que realicé.
 
-**Firma (nombre completo):**
+**Firma (nombre completo):** Keila Estefanía Galeano Álvarez
