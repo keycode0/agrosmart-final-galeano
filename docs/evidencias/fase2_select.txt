@@ -1,0 +1,8 @@
+ id_producto | categoria |             correos_notificacion              |           nombre_producto           | precio_usd | stock_kg 
+-------------+-----------+-----------------------------------------------+-------------------------------------+------------+----------
+           1 | Banano    | ventas@agrosmart.ec,exportacion@agrosmart.ec  | Banano organico Cavendish           |       8.50 |      500
+           2 | Banano    | pedidos@agrosmart.ec                          | Banano organico baby                |       6.75 |      300
+           3 | Banano    | comercial@agrosmart.ec,logistica@agrosmart.ec | Banano organico premium exportacion |       9.20 |      250
+           4 | Banano    | ventas@agrosmart.ec                           | Banano organico rechazo calidad     |       0.00 |      100
+           5 | Banano    |                                               | Banano organico sin contacto        |       5.00 |      150
+(5 rows)
