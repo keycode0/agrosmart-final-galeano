@@ -4,11 +4,11 @@
 > sincrónica** del examen. Toma menos de 5 minutos y es lo único con horario fijo:
 > después trabajas a tu ritmo hasta el plazo del día siguiente.
 
-- **Nombre completo:**
-- **Cédula:**
-- **NRC:**
-- **Nonce del examen:**            <!-- código publicado por el docente en la sesión -->
-- **Fecha y hora de inicio:**      <!-- formato: 2026-XX-XX HH:MM -->
+- **Nombre completo:** Keila Estefanía Galeano Álvarez
+- **Cédula:** 1725415465
+- **NRC:** 30405
+- **Nonce del examen:** AGS-8165-2026           <!-- código publicado por el docente en la sesión -->
+- **Fecha y hora de inicio:**  2026-07-30 19:45    <!-- formato: 2026-XX-XX HH:MM -->
 
 ---
 
