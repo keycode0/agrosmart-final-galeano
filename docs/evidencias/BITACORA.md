@@ -30,7 +30,6 @@ Se insertaron exactamente 5 registros en la base de datos (3 productos válidos 
 - Detalle del SELECT: [fase2_select.txt](file:///c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/fase2_select.txt)
 - Captura de pantalla de la tabla y los datos sembrados:
   ![Tabla de Productos y Datos Sembrados](/c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/Tabla.png)
-  ![Captura adicional de base de datos](/c:/Users/Keila/ProgramacionAvanzada/AgroSmart/agrosmart/docs/evidencias/Sleekshot%202026-07-30%2022-51-32.png)
 
 ---
 
@@ -46,3 +45,18 @@ Las nuevas clases `Producto` (modelo de dominio inmutable), `ProductoFilters` (l
 ### 1. Verificación de Compilación
 Las nuevas clases `ProductoNoEncontradoException` (excepción de dominio reactiva) y `ProductoService` (capa de servicios con operadores reactivos e hilos aislados en `boundedElastic`) compilan exitosamente. Las firmas públicas devuelven `Flux` / `Mono` y no usan llamadas bloqueantes como `.block()`.
 
+---
+
+## Fase 5 — Módulo de IA con LangChain4j
+
+### 1. Verificación de Integración y Conexión con OpenAI
+Las nuevas clases `AgroSmartAIService` y `PublicidadService` compilan de manera correcta y la prueba de integración `PublicidadServiceIntegrationTest` verifica exitosamente la conexión al modelo `gpt-4o-mini` usando la API key `demo`.
+
+- Log de ejecución del test mostrando el slogan generado:
+  ```text
+  ==================================================
+  SLOGAN GENERADO POR LA IA: "Potencia tus ventas con nuestro Banano Cavendish Premium: calidad insuperable al por mayor."
+  ==================================================
+  [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.512 s -- in ec.edu.espe.agrosmart.service.PublicidadServiceIntegrationTest
+  [INFO] BUILD SUCCESS
+  ```

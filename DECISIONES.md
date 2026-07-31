@@ -181,29 +181,55 @@ qué no son intercambiables en esos dos lugares?
 **5.1** Pega tu interfaz `AgroSmartAIService` completa.
 
 ```java
+package ec.edu.espe.agrosmart.service;
 
+import dev.langchain4j.service.UserMessage;
+import dev.langchain4j.service.V;
+import dev.langchain4j.service.spring.AiService;
+
+@AiService
+public interface AgroSmartAIService {
+
+    @UserMessage("""
+            Redacta una frase publicitaria de máximo 100 caracteres para vender \
+            {{producto}} dirigido a {{audiencia}}.""")
+    String generarPublicidad(@V("producto") String producto,
+                              @V("audiencia") String audiencia);
+}
 ```
 
 **5.2** ¿Qué hace `@V("producto")` y qué pasaría si lo quitaras dejando solo el
 parámetro?
 
->
+> `@V("producto")` realiza la vinculación (binding) del argumento del método de la interfaz con el marcador de variable de plantilla `{{producto}}` en el prompt de `@UserMessage`.
+> Si se eliminara el parámetro de anotación, a menos que el compilador tenga activada de forma explícita la opción `-parameters` en la compilación de Java (que preserva los nombres de parámetros de los métodos en el archivo de clases compilado en tiempo de ejecución), LangChain4j no sabría a qué variable del prompt mapear el argumento (debido a que por defecto se renombrarían a `arg0`, `arg1`, etc.), lo que resultaría en una falla de interpolación del prompt en tiempo de ejecución.
 
 **5.3** ¿En qué archivo y con qué líneas configuraste el modelo? ¿Por qué **no** hizo
 falta declarar un `@Bean`?
 
->
+> Lo configuré en el archivo `src/main/resources/application-prod.properties` con las siguientes líneas:
+> ```properties
+> langchain4j.open-ai.chat-model.api-key=demo
+> langchain4j.open-ai.chat-model.model-name=gpt-4o-mini
+> langchain4j.open-ai.chat-model.timeout=30s
+> langchain4j.open-ai.chat-model.log-requests=true
+> langchain4j.open-ai.chat-model.log-responses=true
+> logging.level.dev.langchain4j=DEBUG
+> ```
+> No hizo falta declarar un `@Bean` porque el starter `langchain4j-open-ai-spring-boot-starter` incluye mecanismos de autoconfiguración automática de Spring Boot que leen las propiedades bajo el prefijo `langchain4j.open-ai` y crean en el contenedor de Spring el bean de tipo `ChatLanguageModel` de forma automática.
 
 **5.4** ¿Por qué la llamada a la IA también necesita `boundedElastic`, si no es una
 consulta a base de datos?
 
->
+> Porque la llamada al servicio externo de IA de OpenAI es una **operación de entrada y salida (I/O) de red bloqueante**. La llamada HTTP se realiza de forma síncrona y bloquea el hilo llamador mientras espera la respuesta del servidor de OpenAI (lo cual puede demorar varios segundos en completarse).
+> Si esta llamada síncrona y bloqueante ocurriese directamente sobre los escasos hilos del Event Loop de Netty, detendría su capacidad de respuesta para todas las peticiones concurrentes del servidor. Al usar `subscribeOn(Schedulers.boundedElastic())`, derivamos e impulsamos la tarea bloqueante de red a un hilo del pool elástico, manteniendo libre el bucle de eventos principal.
 
 **5.5** Si tu proveedor devolvió un error durante el examen, pega el mensaje real y la
 respuesta que produjo tu `onErrorResume`.
 
 ```
-
+Respuesta de fallback producida por onErrorResume ante un fallo o rate limit (por ejemplo, con clave "demo" o falta de red):
+"Publicidad no disponible en este momento (OpenAiHttpException)"
 ```
 
 ---
